@@ -1,0 +1,27 @@
+# Este arquivo simula o texto extraído pelo PdfExtractor a partir de um CV PDF real.
+# Cobre o edge case de bullets aninhados — sub-items devem ser preservados na
+# descrição do item pai, não virar items novos.
+
+Maria Santos
+Engenheira de Software
+maria@example.com
+
+Experiência
+
+Lead Developer
+Big Corp
+Fev 2021 - Atual
+
+- Gerenciamento de time de 5 devs
+   - Planejamento de sprints
+   - Code reviews semanais
+- Arquitetura de nova plataforma
+   - Escolha de stack (Next.js + Postgres)
+   - Design de APIs REST
+
+Desenvolvedora Full Stack
+Startup ABC
+Mar 2019 - Jan 2021
+
+- Implementação de feature flags
+- Refatoração de código legado

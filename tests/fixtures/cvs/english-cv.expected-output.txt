@@ -1,0 +1,23 @@
+# Este arquivo simula o texto extraído pelo PdfExtractor a partir de um CV PDF real.
+# CV em inglês — valida que o agrupamento funciona com headers e datas em EN.
+
+John Smith
+Senior Software Engineer
+john.smith@example.com
+
+Experience
+
+Senior Backend Developer
+Acme Corp
+March 2022 - Present
+
+- Led development of microservices architecture
+- Mentored 3 junior engineers
+- Drove migration to Kubernetes
+
+Backend Engineer
+Beta Labs
+January 2020 - February 2022
+
+- Migrated monolith to microservices
+- Implemented event-driven architecture using Kafka

@@ -1,0 +1,33 @@
+# Este arquivo simula o texto extraído pelo PdfExtractor a partir de um CV PDF real.
+# Usado em tests/import/regroup-orphan-bullets.test.ts para validar o agrupamento de bullets.
+# CV brasileiro típico, 3 experiências, 8 bullets no total.
+
+João Silva
+Desenvolvedor Backend Sênior
+joao.silva@example.com
+(11) 98765-4321
+
+Experiência
+
+Senior Backend Developer
+Acme Corp
+Mar 2022 - Atual
+
+- Desenvolvimento de APIs REST em Node.js
+- Arquitetura de microsserviços com Kubernetes
+- Mentoria de 3 devs juniores
+
+Backend Developer
+Startup XYZ
+Jan 2020 - Fev 2022
+
+- Migração de monolito pra microsserviços
+- Implementação de filas com RabbitMQ
+
+Estagiário de Desenvolvimento
+Prefeitura de São Paulo
+Jul 2019 - Dez 2019
+
+- Manutenção de sistemas legados em Java
+- Desenvolvimento de relatórios em SQL
+- Automação de rotinas administrativas
