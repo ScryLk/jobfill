@@ -44,4 +44,15 @@ describe('aggregator', () => {
     expect(result.requiresUserInput).toBe(true);
     expect(result.candidates.length).toBeGreaterThan(0);
   });
+
+  it('aceita match com gap 0.15 (antes era bloqueado pelo gap rígido de 0.2)', () => {
+    const el = document.createElement('input');
+    const m1 = fakeMatcher('a', 1.0, [
+      { profileKey: 'personal.email', confidence: 0.95 },
+      { profileKey: 'personal.phone', confidence: 0.8 },
+    ]);
+    const result = aggregate(el, [m1], ctx);
+    expect(result.profileKey).toBe('personal.email');
+    expect(result.requiresUserInput).toBe(false);
+  });
 });

@@ -13,6 +13,7 @@
 import type { Profile } from '@/types';
 import { fillCheckbox, fillInput, fillRadio } from '@/filler/react-safe-fill';
 import { fillCustomSelect, fillNativeSelect } from '@/filler/select';
+import { formatValueForField } from '@/filler/value-formatter';
 import { resolveProfileValue } from '@/resolver/profile-resolver';
 import type { DetectionReport, DetectedField } from './detector';
 import { logger } from '@/utils/logger';
@@ -118,7 +119,7 @@ async function fillSingle(
       reason: 'valor vazio no perfil',
     };
   }
-  const value = String(resolved);
+  const value = formatValueForField(element, profileKey, String(resolved));
 
   if (options.skipPreFilled && hasExistingValue(element)) {
     return {

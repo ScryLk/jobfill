@@ -10,7 +10,7 @@ export interface AggregatorOptions {
   gap: number;
 }
 
-const defaultOptions: AggregatorOptions = { threshold: 0.8, gap: 0.2 };
+const defaultOptions: AggregatorOptions = { threshold: 0.8, gap: 0.1 };
 
 /**
  * Soma scores ponderados por profileKey e decide se há match confiável.

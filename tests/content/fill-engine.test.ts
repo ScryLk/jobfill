@@ -82,6 +82,66 @@ describe('fillReport', () => {
     expect(input.value).toBe('manual@preenchido.com');
   });
 
+  it('formata birthDate ISO para DD/MM/YYYY em input text (padrão Gupy)', async () => {
+    setHtml(`
+      <form>
+        <label for="b">Data de nascimento</label>
+        <input id="b" name="birthDate" type="text" />
+      </form>
+    `);
+    const report = detect({ hostname: 'gupy.io' });
+    const profile = createEmptyProfile();
+    profile.personal.birthDate = '1990-05-23';
+    const fill = await fillReport(report, profile, { force: true, skipPreFilled: false });
+    const field = document.querySelector<HTMLInputElement>('#b')!;
+    expect(field.value).toBe('23/05/1990');
+    expect(fill.summary.filled).toBeGreaterThanOrEqual(1);
+  });
+
+  it('mantém ISO em input type=date', async () => {
+    setHtml(`
+      <form>
+        <label for="b">Data de nascimento</label>
+        <input id="b" name="birthDate" type="date" />
+      </form>
+    `);
+    const report = detect({ hostname: 'gupy.io' });
+    const profile = createEmptyProfile();
+    profile.personal.birthDate = '1990-05-23';
+    await fillReport(report, profile, { force: true, skipPreFilled: false });
+    const field = document.querySelector<HTMLInputElement>('#b')!;
+    expect(field.value).toBe('1990-05-23');
+  });
+
+  it('envia CPF apenas com dígitos (deixa mask library reformatar)', async () => {
+    setHtml(`
+      <form>
+        <label for="c">CPF</label>
+        <input id="c" name="cpf" />
+      </form>
+    `);
+    const report = detect({ hostname: 'gupy.io' });
+    const profile = createEmptyProfile();
+    profile.personal.cpf = '123.456.789-00';
+    await fillReport(report, profile, { force: true, skipPreFilled: false });
+    const field = document.querySelector<HTMLInputElement>('#c')!;
+    expect(field.value).toBe('12345678900');
+  });
+
+  it('envia telefone apenas com dígitos', async () => {
+    setHtml(`
+      <form>
+        <label for="p">Telefone</label>
+        <input id="p" name="phone" type="tel" />
+      </form>
+    `);
+    const report = detect({ hostname: 'gupy.io' });
+    const profile = profileWithEmail('x@y.com'); // já traz phone formatado
+    await fillReport(report, profile, { force: true, skipPreFilled: false });
+    const field = document.querySelector<HTMLInputElement>('#p')!;
+    expect(field.value).toBe('11987654321');
+  });
+
   it('force ignora threshold', async () => {
     setHtml(`
       <form>

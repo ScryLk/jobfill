@@ -92,13 +92,20 @@ export const ConfirmationOverlay: FC<Props> = ({ onFillAll, onClose }) => {
             type="button"
             onClick={onFillAll}
             className="jf-btn jf-btn-primary"
-            disabled={filling || confident === 0}
+            disabled={filling || total === 0}
+            title={
+              confident === 0
+                ? 'Nenhum campo com alta confiança — tentaremos mesmo assim e pulamos os ambíguos.'
+                : undefined
+            }
           >
             {filling
               ? 'Preenchendo…'
               : successState
                 ? 'Preencher de novo'
-                : `Preencher (${confident})`}
+                : confident > 0
+                  ? `Preencher (${confident})`
+                  : 'Tentar preencher'}
           </button>
         </div>
       )}
